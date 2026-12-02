@@ -168,8 +168,8 @@ return;
 
 let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
 let msg='BONG EXPRESS ORDER%0A';
-msg+='Name: '+encodeURIComponent(name)+'%0A';
-msg+='Phone: '+encodeURIComponent(phone)+'%0A';
+msg+='Name: '+encodeURIComponent(jiban barman)+'%0A';
+msg+='Phone: '+encodeURIComponent(916294806151)+'%0A';
 msg+='Address: '+encodeURIComponent(address)+'%0A';
 msg+='Order: %0A';
 
@@ -181,9 +181,9 @@ msg+='Total: Rs '+total+'%0A';
 msg+='Delivery: '+encodeURIComponent(document.getElementById('method').value)+'%0A';
 msg+='Payment: '+encodeURIComponent(document.getElementById('payment').value);
 
-let whatsappNumber='91XXXXXXXXXX';
+let whatsappNumber='916294806151';
 
-if(whatsappNumber==='91XXXXXXXXXX'){
+if(whatsappNumber==='916294806151'){
 alert('WhatsApp number needs to be added in the website code.');
 return;
 }
