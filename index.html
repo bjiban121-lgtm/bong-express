@@ -1,336 +1,292 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bong Express | Online Food Ordering</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#fffaf2;color:#252525}
-header{background:#171717;color:white;text-align:center;padding:25px 12px}
-header h1{font-size:34px;color:#ffbd36}
-header p{margin-top:6px}
-nav{background:#292929;text-align:center;padding:14px 5px;position:sticky;top:0;z-index:10}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{background:linear-gradient(135deg,#791d13,#e66a25);color:white;text-align:center;padding:75px 15px}
-.hero h2{font-size:34px;margin-bottom:12px}
-.hero p{margin-bottom:22px}
-.btn{display:inline-block;background:#ffbd36;color:#171717;padding:12px 23px;border:0;border-radius:6px;text-decoration:none;font-weight:bold;cursor:pointer}
-section{padding:42px 15px}
-.title{text-align:center;color:#a52a1a;font-size:28px;margin-bottom:25px}
-.about{max-width:750px;text-align:center;margin:auto;line-height:1.8}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:1050px;margin:auto}
-.food-card{background:white;padding:20px;text-align:center;border-radius:10px;box-shadow:0 3px 12px #00000015}
-.food-icon{font-size:48px}
-.food-card h3{margin:10px 0}
-.price{font-size:20px;color:#a52a1a;font-weight:bold;margin:10px}
-.add-btn{background:#a52a1a;color:white;border:0;padding:10px 18px;border-radius:5px;cursor:pointer}
-.cart{max-width:680px;margin:28px auto;background:white;padding:22px;border-radius:10px;box-shadow:0 3px 12px #00000015}
-.cart h3{color:#a52a1a;margin:15px 0}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee}
-.cart-item button{padding:5px 10px;border:0;border-radius:4px;background:#a52a1a;color:white;cursor:pointer}
-.total{font-size:23px;font-weight:bold;margin:18px 0}
-.field{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccc;border-radius:5px;font-size:15px}
-label{font-weight:bold}
-.contact{background:#292929;color:white;text-align:center;line-height:2}
-.contact .title{color:#ffbd36}
-.whatsapp{display:inline-block;background:#25d366;color:white;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:15px}
-.note{background:#fff3cd;padding:12px;border-radius:6px;margin:10px 0;font-size:14px}
-footer{background:#171717;color:white;text-align:center;padding:20px;line-height:1.8}
-@media(max-width:600px){header h1{font-size:28px}.hero h2{font-size:27px}nav a{display:inline-block;margin:5px}}
+header{background:#171717;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:bold;color:#ffbd35}
+.logo span{color:white}
+header a{color:white;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(120deg,#25130a,#7b260c);color:white;text-align:center;padding:65px 15px}
+.hero h1{font-size:38px;margin-bottom:12px}
+.hero p{font-size:17px;margin-bottom:20px}
+.btn{display:inline-block;background:#ffb52e;color:#171717;padding:13px 23px;border:0;border-radius:8px;font-weight:bold;text-decoration:none;cursor:pointer}
+section{padding:35px 5%}
+.heading{text-align:center;font-size:27px;margin-bottom:25px}
+.search{display:block;width:100%;max-width:500px;margin:0 auto 20px;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{padding:10px 17px;border:1px solid #e6a52b;border-radius:25px;background:white;cursor:pointer}
+.categories button.active{background:#e99b17;color:white}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.item{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #00000012}
+.item img{width:100%;height:165px;object-fit:cover;background:#eee}
+.item-info{padding:14px}
+.item h3{margin-bottom:8px}
+.price{color:#d97706;font-size:19px;font-weight:bold;margin:10px 0}
+.item button{width:100%}
+.cart-box{background:white;border-radius:12px;padding:20px;max-width:750px;margin:auto;box-shadow:0 3px 12px #00000012}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.qty button{padding:5px 10px;border:0;background:#eee;border-radius:5px}
+.total{font-size:22px;font-weight:bold;text-align:right;margin-top:20px}
+.form-box{max-width:750px;margin:20px auto;background:white;padding:20px;border-radius:12px}
+.form-box input,.form-box select,.form-box textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ddd;border-radius:7px;font-size:15px}
+.form-box label{font-weight:bold}
+.form-box button{width:100%;font-size:17px}
+footer{background:#171717;color:white;text-align:center;padding:30px 15px;line-height:2}
+footer strong{color:#ffbd35}
+.empty{text-align:center;padding:20px;color:#777}
+@media(max-width:600px){
+.hero h1{font-size:30px}
+.logo{font-size:21px}
+section{padding:28px 4%}
+.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item img{height:125px}
+.item-info{padding:10px}
+.item h3{font-size:15px}
+.item-info p{font-size:12px}
+.btn{padding:11px 10px;font-size:13px}
+}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>🍽️ BONG EXPRESS</h1>
-<p>Food & Restaurant</p>
-<p>Fresh Food | Great Taste | Best Quality</p>
+ <div class="logo">BONG <span>EXPRESS</span></div>
+ <a href="#cart">🛒 Cart (<span id="cartCount">0</span>)</a>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#menu">Menu</a>
-<a href="#cart">My Cart</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero" id="home">
-<h2>Welcome to Bong Express</h2>
-<p>Delicious Food For Everyone!</p>
-<a href="#menu" class="btn">ORDER NOW</a>
+<div class="hero">
+ <h1>Welcome to Bong Express</h1>
+ <p>Delicious Food • Fresh Taste • Fast Delivery</p>
+ <p>আপনার পছন্দের খাবার এখন ঘরে বসেই অর্ডার করুন।</p>
+ <a href="#menu" class="btn">ORDER NOW</a>
 </div>
-
-<section id="about">
-<h2 class="title">About Us</h2>
-<div class="about">
-<p>Welcome to Bong Express Food & Restaurant.</p>
-<p>We serve delicious Indian, Chinese and Tandoori food prepared with fresh ingredients.</p>
-<p>Home Delivery and Shop Pickup Available.</p>
-</div>
-</section>
 
 <section id="menu">
-<h2 class="title">Our Food Menu</h2>
+ <h2 class="heading">Our Food Menu</h2>
+ <input class="search" id="search" placeholder="🔍 Search your favourite food..." oninput="showMenu()">
 
-<div class="menu-grid">
-
-<div class="food-card">
-<div class="food-icon">🍗</div>
-<h3>Chicken Biryani</h3>
-<p>Delicious Chicken Biryani</p>
-<div class="price">₹160</div>
-<button class="add-btn" onclick="addItem('Chicken Biryani',160)">Add to Cart</button>
-</div>
-
-<div class="food-card">
-<div class="food-icon">🍚</div>
-<h3>Veg Fried Rice</h3>
-<p>Chinese Style Fried Rice</p>
-<div class="price">₹100</div>
-<button class="add-btn" onclick="addItem('Veg Fried Rice',100)">Add to Cart</button>
-</div>
-
-<div class="food-card">
-<div class="food-icon">🍜</div>
-<h3>Chicken Chowmein</h3>
-<p>Special Chicken Noodles</p>
-<div class="price">₹120</div>
-<button class="add-btn" onclick="addItem('Chicken Chowmein',120)">Add to Cart</button>
-</div>
-
-<div class="food-card">
-<div class="food-icon">🍗</div>
-<h3>Chicken Tandoori</h3>
-<p>Special Tandoori Chicken</p>
-<div class="price">₹220</div>
-<button class="add-btn" onclick="addItem('Chicken Tandoori',220)">Add to Cart</button>
-</div>
-
-<div class="food-card">
-<div class="food-icon">🍔</div>
-<h3>Chicken Burger</h3>
-<p>Fresh Chicken Burger</p>
-<div class="price">₹100</div>
-<button class="add-btn" onclick="addItem('Chicken Burger',100)">Add to Cart</button>
-</div>
-
-<div class="food-card">
-<div class="food-icon">🍕</div>
-<h3>Chicken Pizza</h3>
-<p>Cheesy Chicken Pizza</p>
-<div class="price">₹180</div>
-<button class="add-btn" onclick="addItem('Chicken Pizza',180)">Add to Cart</button>
-</div>
-
-<div class="food-card">
-<div class="food-icon">🥟</div>
-<h3>Chicken Momos</h3>
-<p>Steamed Chicken Momos</p>
-<div class="price">₹90</div>
-<button class="add-btn" onclick="addItem('Chicken Momos',90)">Add to Cart</button>
-</div>
-
-<div class="food-card">
-<div class="food-icon">🍛</div>
-<h3>Veg Thali</h3>
-<p>Special Indian Veg Thali</p>
-<div class="price">₹100</div>
-<button class="add-btn" onclick="addItem('Veg Thali',100)">Add to Cart</button>
-</div>
-
-</div>
-
-<div class="cart" id="cart">
-
-<h2>🛒 Shopping Cart</h2>
-<div id="cartList">Your cart is empty.</div>
-
-<div class="total">Total: ₹<span id="total">0</span></div>
-
-<h3>Customer Details</h3>
-
-<label>Customer Name</label>
-<input class="field" id="customerName" type="text" placeholder="Enter your name">
-
-<label>Mobile Number</label>
-<input class="field" id="customerPhone" type="tel" maxlength="10" placeholder="10 digit mobile number">
-
-<label>Order Type</label>
-<select class="field" id="orderType" onchange="toggleAddress()">
-<option value="Home Delivery">Home Delivery</option>
-<option value="Shop Pickup">Shop Pickup</option>
-</select>
-
-<div id="addressBox">
-<label>Delivery Address</label>
-<textarea class="field" id="customerAddress" placeholder="Enter complete delivery address"></textarea>
-</div>
-
-<label>Payment Method</label>
-<select class="field" id="payment" onchange="paymentInfo()">
-<option value="Cash on Delivery">Cash on Delivery</option>
-<option value="Online UPI">Online UPI</option>
-<option value="Cash at Shop">Cash at Shop</option>
-</select>
-
-<div id="paymentNote" class="note">
-Pay cash when your food is delivered.
-</div>
-
-<button class="btn" onclick="checkout()">PLACE ORDER ON WHATSAPP</button>
-
-<p style="font-size:13px;margin-top:12px">
-Your order details will be sent to Bong Express WhatsApp for confirmation.
-</p>
-
-</div>
+ <div class="categories">
+  <button class="active" onclick="filterMenu('All',this)">All</button>
+  <button onclick="filterMenu('Bengali',this)">Bengali</button>
+  <button onclick="filterMenu('Chinese',this)">Chinese</button>
+  <button onclick="filterMenu('Snacks',this)">Snacks</button>
+  <button onclick="filterMenu('Drinks',this)">Drinks</button>
+ </div>
+ <div class="menu" id="menuItems"></div>
 </section>
 
-<section class="contact" id="contact">
-<h2 class="title">Contact Us</h2>
-<p><b>Restaurant:</b> Bong Express</p>
-<p><b>Owner:</b> Jiban barman(kancha)</p>
-<p><b>WhatsApp:</b> +91 6294806151</p>
-<p><b>Address:</b> Belakoba, Jalpaiguri, West Bengal</p>
-<p><b>Service:</b> Home Delivery & Shop Pickup</p>
-<a class="whatsapp" href="https://wa.me/916294806151" target="_blank">Chat on WhatsApp</a>
+<section id="cart">
+ <h2 class="heading">Your Shopping Cart</h2>
+ <div class="cart-box">
+  <div id="cartItems"><p class="empty">Your cart is empty.</p></div>
+  <div class="total">Total: ₹<span id="total">0</span></div>
+ </div>
+
+ <div class="form-box">
+  <h2 style="margin-bottom:15px">Customer Details</h2>
+
+  <label>Your Name</label>
+  <input id="customerName" placeholder="Enter your name" required>
+
+  <label>Mobile Number</label>
+  <input id="customerPhone" type="tel" placeholder="Enter mobile number" required>
+
+  <label>Order Type</label>
+  <select id="orderType" onchange="toggleAddress()">
+   <option value="Home Delivery">Home Delivery</option>
+   <option value="Shop Pickup">Shop Pickup</option>
+  </select>
+
+  <div id="addressBox">
+   <label>Delivery Address</label>
+   <textarea id="address" rows="3" placeholder="Enter your full address"></textarea>
+  </div>
+
+  <label>Payment Method</label>
+  <select id="payment">
+   <option value="Cash on Delivery">Cash on Delivery</option>
+   <option value="UPI">UPI</option>
+  </select>
+
+  <label>Special Instructions</label>
+  <textarea id="instructions" rows="2" placeholder="Any special request?"></textarea>
+
+  <button class="btn" onclick="placeOrder()">ORDER ON WHATSAPP</button>
+ </div>
 </section>
 
 <footer>
-<p>© 2026 Bong Express. All Rights Reserved.</p>
-<p>Owner: Jiban barman(kancha)</p>
-<p>Belakoba, Jalpaiguri, West Bengal</p>
+ <h2><strong>BONG EXPRESS</strong></h2>
+ <p>Fresh Food | Quality | Customer Satisfaction</p>
+ <p>📍 Belakoba, Jalpaiguri, West Bengal</p>
+ <p>Owner: Jiban barman(kancha)</p>
+ <p>WhatsApp: +91 6294806151</p>
+ <p>© 2026 Bong Express. All Rights Reserved.</p>
 </footer>
 
 <script>
+const whatsappNumber="916294806151";
 
-let cart = [];
+const products=[
+ {id:1,name:"Veg Fried Rice",category:"Chinese",price:100,emoji:"🍚"},
+ {id:2,name:"Chicken Fried Rice",category:"Chinese",price:150,emoji:"🍗"},
+ {id:3,name:"Veg Chowmein",category:"Chinese",price:90,emoji:"🍜"},
+ {id:4,name:"Chicken Chowmein",category:"Chinese",price:130,emoji:"🍜"},
+ {id:5,name:"Chilli Chicken",category:"Chinese",price:180,emoji:"🍗"},
+ {id:6,name:"Chicken Manchurian",category:"Chinese",price:180,emoji:"🍛"},
+ {id:7,name:"Egg Roll",category:"Snacks",price:50,emoji:"🌯"},
+ {id:8,name:"Chicken Roll",category:"Snacks",price:80,emoji:"🌯"},
+ {id:9,name:"Chicken Momos",category:"Snacks",price:100,emoji:"🥟"},
+ {id:10,name:"French Fries",category:"Snacks",price:80,emoji:"🍟"},
+ {id:11,name:"Veg Thali",category:"Bengali",price:100,emoji:"🍱"},
+ {id:12,name:"Chicken Thali",category:"Bengali",price:150,emoji:"🍛"},
+ {id:13,name:"Fish Thali",category:"Bengali",price:160,emoji:"🐟"},
+ {id:14,name:"Mutton Thali",category:"Bengali",price:220,emoji:"🍖"},
+ {id:15,name:"Cold Drink",category:"Drinks",price:40,emoji:"🥤"},
+ {id:16,name:"Mineral Water",category:"Drinks",price:20,emoji:"💧"}
+];
 
-function addItem(name,price) {
-let item = cart.find(x => x.name === name);
-if(item) {
-item.qty++;
-} else {
-cart.push({name:name,price:price,qty:1});
-}
-showCart();
-}
+let cart={};
+let currentCategory="All";
 
-function removeItem(name) {
-let item = cart.find(x => x.name === name);
-if(item) {
-item.qty--;
-if(item.qty <= 0) {
-cart = cart.filter(x => x.name !== name);
-}
-}
-showCart();
-}
+function showMenu(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+  (currentCategory==="All"||p.category===currentCategory)&&
+  p.name.toLowerCase().includes(search)
+ );
+ const container=document.getElementById("menuItems");
 
-function showCart() {
-let list = document.getElementById("cartList");
-let total = 0;
+ if(filtered.length===0){
+  container.innerHTML='<p class="empty">No food found.</p>';
+  return;
+ }
 
-if(cart.length === 0) {
-list.innerHTML = "Your cart is empty.";
-} else {
-list.innerHTML = cart.map(item => {
-total += item.price * item.qty;
-return `
-<div class="cart-item">
-<span>${item.name} × ${item.qty} = ₹${item.price * item.qty}</span>
-<button onclick="removeItem('${item.name}')">−</button>
-</div>`;
-}).join("");
-}
-
-document.getElementById("total").innerText = total;
-}
-
-function toggleAddress() {
-let type = document.getElementById("orderType").value;
-document.getElementById("addressBox").style.display =
-type === "Home Delivery" ? "block" : "none";
-}
-
-function paymentInfo() {
-let payment = document.getElementById("payment").value;
-let note = document.getElementById("paymentNote");
-
-if(payment === "Cash on Delivery") {
-note.innerText = "Pay cash when your food is delivered.";
-} else if(payment === "Online UPI") {
-note.innerText = "UPI payment is selected. Contact the restaurant on WhatsApp for the UPI QR/Payment details. Order confirmation is required.";
-} else {
-note.innerText = "Pay cash directly at the restaurant when collecting your order.";
-}
+ container.innerHTML=filtered.map(p=>`
+  <div class="item">
+   <div style="height:145px;display:flex;align-items:center;justify-content:center;background:#fff0d7;font-size:65px">${p.emoji}</div>
+   <div class="item-info">
+    <h3>${p.name}</h3>
+    <p>${p.category}</p>
+    <div class="price">₹${p.price}</div>
+    <button class="btn" onclick="addToCart(${p.id})">ADD TO CART +</button>
+   </div>
+  </div>
+ `).join("");
 }
 
-function checkout() {
-
-if(cart.length === 0) {
-alert("Please add food items to your cart.");
-return;
+function filterMenu(category,button){
+ currentCategory=category;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ showMenu();
 }
 
-let name = document.getElementById("customerName").value.trim();
-let phone = document.getElementById("customerPhone").value.trim();
-let address = document.getElementById("customerAddress").value.trim();
-let type = document.getElementById("orderType").value;
-let payment = document.getElementById("payment").value;
-
-if(!name || !phone) {
-alert("Please enter your name and mobile number.");
-return;
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;
+ updateCart();
 }
 
-if(!/^[0-9]{10}$/.test(phone)) {
-alert("Please enter a valid 10 digit mobile number.");
-return;
+function changeQty(id,amount){
+ cart[id]=(cart[id]||0)+amount;
+ if(cart[id]<=0)delete cart[id];
+ updateCart();
 }
 
-if(type === "Home Delivery" && !address) {
-alert("Please enter your delivery address.");
-return;
+function updateCart(){
+ let html="";
+ let total=0;
+ let count=0;
+
+ for(let id in cart){
+  let p=products.find(x=>x.id==id);
+  let qty=cart[id];
+  let amount=p.price*qty;
+  total+=amount;
+  count+=qty;
+
+  html+=`
+   <div class="cart-row">
+    <div><strong>${p.name}</strong><br>₹${p.price} × ${qty}</div>
+    <div class="qty">
+     <button onclick="changeQty(${id},-1)">−</button>
+     ${qty}
+     <button onclick="changeQty(${id},1)">+</button>
+    </div>
+    <strong>₹${amount}</strong>
+   </div>`;
+ }
+
+ document.getElementById("cartItems").innerHTML=html||'<p class="empty">Your cart is empty.</p>';
+ document.getElementById("total").textContent=total;
+ document.getElementById("cartCount").textContent=count;
 }
 
-let message = "NEW ORDER - BONG EXPRESS\n\n";
-message += "Customer: " + name + "\n";
-message += "Mobile: " + phone + "\n";
-message += "Order Type: " + type + "\n";
-
-if(type === "Home Delivery") {
-message += "Address: " + address + "\n";
+function toggleAddress(){
+ let pickup=document.getElementById("orderType").value==="Shop Pickup";
+ document.getElementById("addressBox").style.display=pickup?"none":"block";
 }
 
-message += "Payment Method: " + payment + "\n\n";
-message += "ORDER ITEMS:\n";
+function placeOrder(){
+ let name=document.getElementById("customerName").value.trim();
+ let phone=document.getElementById("customerPhone").value.trim();
+ let type=document.getElementById("orderType").value;
+ let address=document.getElementById("address").value.trim();
+ let payment=document.getElementById("payment").value;
+ let instructions=document.getElementById("instructions").value.trim();
 
-let total = 0;
+ if(Object.keys(cart).length===0){
+  alert("Please add food to your cart first.");
+  return;
+ }
+ if(!name||!phone){
+  alert("Please enter your name and mobile number.");
+  return;
+ }
+ if(!/^[0-9]{10}$/.test(phone)){
+  alert("Please enter a valid 10 digit mobile number.");
+  return;
+ }
+ if(type==="Home Delivery"&&!address){
+  alert("Please enter your delivery address.");
+  return;
+ }
 
-cart.forEach(item => {
-message += item.name + " x " + item.qty +
-" = Rs. " + (item.price * item.qty) + "\n";
-total += item.price * item.qty;
-});
+ let message="*NEW ORDER - BONG EXPRESS*%0A%0A";
+ message+="*Customer:* "+encodeURIComponent(name)+"%0A";
+ message+="*Mobile:* "+encodeURIComponent(phone)+"%0A";
+ message+="*Order Type:* "+encodeURIComponent(type)+"%0A";
 
-message += "\nTOTAL: Rs. " + total;
-message += "\n\nPlease confirm my order.";
+ if(type==="Home Delivery"){
+  message+="*Address:* "+encodeURIComponent(address)+"%0A";
+ }
 
-let url = "https://wa.me/916294806151?text=" + encodeURIComponent(message);
+ message+="%0A*ORDER DETAILS*%0A";
 
-window.open(url,"_blank");
+ let total=0;
+ for(let id in cart){
+  let p=products.find(x=>x.id==id);
+  let qty=cart[id];
+  let amount=p.price*qty;
+  total+=amount;
+  message+=encodeURIComponent(p.name)+" x "+qty+" = Rs."+amount+"%0A";
+ }
+
+ message+="%0A*TOTAL: Rs."+total+"*%0A";
+ message+="*Payment:* "+encodeURIComponent(payment)+"%0A";
+ message+="*Instructions:* "+encodeURIComponent(instructions||"None");
+
+ window.open("https://wa.me/"+whatsappNumber+"?text="+message,"_blank");
 }
 
-showCart();
-toggleAddress();
-paymentInfo();
-
+showMenu();
+updateCart();
 </script>
-
 </body>
 </html>
